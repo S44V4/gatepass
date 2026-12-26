@@ -1,0 +1,25 @@
+{
+  "name": "gatepass",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.12.0",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @gatepass/web dev",
+    "test": "vitest run",
+    "lint": "biome lint apps packages tests e2e playwright.config.ts vitest.config.ts",
+    "typecheck": "tsc --noEmit",
+    "e2e": "playwright test --pass-with-no-tests"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.4.0",
+    "@playwright/test": "^1.59.0",
+    "@types/node": "^24.0.0",
+    "fast-check": "^4.6.0",
+    "typescript": "~5.9.3",
+    "vitest": "^4.1.0"
+  }
+}

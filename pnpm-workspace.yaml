@@ -1,0 +1,7 @@
+packages:
+  - apps/*
+  - packages/*
+
+# Keep the dependency store and metadata on the workspace drive.
+storeDir: .local/store
+cacheDir: .local/cache
