@@ -20,12 +20,14 @@ Use Node.js 24 and pnpm 11.12.0. On Windows PowerShell use `pnpm.cmd` if script 
 | Update the lockfile after an intentional dependency change | `pnpm install` |
 | Start Next.js | `pnpm dev` |
 | Unit and property tests | `pnpm test` |
+| Reconciliation coverage (95% line threshold) | `pnpm coverage` |
+| Regenerate synthetic samples from the seeded script | `pnpm fixtures` |
 | Lint | `pnpm lint` |
 | Strict type check | `pnpm typecheck` |
 | Install browser once when browser tests exist | `pnpm exec playwright install chromium` |
 | End to end, with the dev server running in another terminal | `pnpm e2e` |
 
-Stage 2 has no app routes yet. The only test is a workspace placeholder. Playwright allows an empty suite until the first browser spec lands. Remove that allowance then. Do not report an empty suite as verified product behaviour.
+The reconciliation milestone has no app routes yet. Playwright allows an empty suite until the first browser spec lands. Remove that allowance then. Do not report an empty suite as verified product behaviour.
 
 ## Engineering and privacy rules
 

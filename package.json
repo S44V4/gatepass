@@ -10,7 +10,9 @@
   "scripts": {
     "dev": "pnpm --filter @gatepass/web dev",
     "test": "vitest run",
-    "lint": "biome lint apps packages tests e2e playwright.config.ts vitest.config.ts",
+    "lint": "biome lint apps packages scripts tests e2e playwright.config.ts vitest.config.ts",
+    "fixtures": "node scripts/make-fixtures.ts",
+    "coverage": "vitest run --coverage",
     "typecheck": "tsc --noEmit",
     "e2e": "playwright test --pass-with-no-tests"
   },
@@ -18,6 +20,7 @@
     "@biomejs/biome": "^2.4.0",
     "@playwright/test": "^1.59.0",
     "@types/node": "^24.0.0",
+    "@vitest/coverage-v8": "4.1.12",
     "fast-check": "^4.6.0",
     "typescript": "~5.9.3",
     "vitest": "^4.1.0"
