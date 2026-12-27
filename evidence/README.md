@@ -2,13 +2,13 @@
 
 This folder tracks the eight stages of the GeeksforGeeks × OpenAI Build with Codex challenge. Each numbered Markdown file records one stage. The [effort ledger](effort-ledger.md) tracks individual tasks across stages.
 
-**01 Understand** records the product decisions. **02 Plan** describes the proposed design and the workspace scaffold. The remaining filenames reserve a place in the index for future work.
+**01 Understand** records the product decisions. **02 Plan** describes the design and scaffold. **03 Build** records the reconciliation milestone. Later filenames reserve a place for future work.
 
 | Stage file | Evidence it should contain |
 | --- | --- |
 | [01-understand.md](01-understand.md) | Problem, users, current workflow, payment terminology, reconciliation exceptions, privacy limits and interview questions. |
 | [02-plan.md](02-plan.md) | Architecture, privacy boundary, schema, parser and matcher rules, PR dependencies, effort and acceptance tests. |
-| `03-build.md` | Changes made and links to the corresponding commits. |
+| [03-build.md](03-build.md) | Reconciliation package, synthetic fixtures, interpretation of the spec and verification results. |
 | `04-test.md` | Checks actually run, results, failures and retests. |
 | `05-review.md` | Pull requests, review feedback and how it was addressed. |
 | `06-document.md` | User and maintainer guidance and its verification. |
