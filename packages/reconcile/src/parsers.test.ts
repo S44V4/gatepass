@@ -12,7 +12,7 @@ const csv = (s: string): StatementFile => ({
 });
 const head = "Date,Amount,Note\n";
 const day = "2026-02-28";
-const good = day + ",1,UPI/CR/012345678901";
+const good = `${day},1,UPI/CR/012345678901`;
 const parse = (s: string, opts: Partial<StatementFile> = {}) =>
   parseStatement({ ...csv(head + s), ...opts });
 test("BOM, embedded newline, Indian grouping, escaped quotes, header offsets", () => {
@@ -28,17 +28,17 @@ test("BOM, embedded newline, Indian grouping, escaped quotes, header offsets", (
 });
 test.each([
   ["bad", "WIDTH"],
-  [day + ',2,"oops', "CSV_QUOTE"],
-  [day + ',2,b"', "CSV_QUOTE"],
+  [`${day},2,"oops`, "CSV_QUOTE"],
+  [`${day},2,b"`, "CSV_QUOTE"],
   ["2025-02-29,2,test", "DATE"],
   ["01/02/2025,2,test", "DATE_ORDER"],
-  [day + ",.25,x", "MONEY"],
-  [day + ",900719925474099.00,x", "MONEY"],
-  [day + ",0.123,x", "MONEY"],
-  [day + ",0,x", "DIRECTION"],
+  [`${day},.25,x`, "MONEY"],
+  [`${day},900719925474099.00,x`, "MONEY"],
+  [`${day},0.123,x`, "MONEY"],
+  [`${day},0,x`, "DIRECTION"],
   ["", "EMPTY"],
 ])("rejects whole import %s", (s, code) => {
-  expect(() => parse(s ? good + "\n" + s : s)).toThrowError(code);
+  expect(() => parse(s ? `${good}\n${s}` : s)).toThrowError(code);
 });
 test("mapping required for unknown layouts and malformed maps", () => {
   const file = csv(head + good);
@@ -125,7 +125,7 @@ test.each([
   ["Reference", "123456789012", "CONFLICTING_RRN"],
 ])("validates %s", (key, value, code) => {
   const column = key.charAt(0).toLowerCase() + key.slice(1);
-  const file = csv("Date,Amount,Note," + key + "\n" + good + "," + value);
+  const file = csv(`Date,Amount,Note,${key}\n${good},${value}`);
   expect(() =>
     parseStatement({
       ...file,
@@ -147,6 +147,6 @@ test("rejects damaged bank references and duplicate headers", () => {
     }),
   ).toThrow("REFERENCE");
   expect(() =>
-    parseStatement(csv("Date,Amount,Note,Note\n" + good + ",yes")),
+    parseStatement(csv(`Date,Amount,Note,Note\n${good},yes`)),
   ).toThrow("MAPPING");
 });
