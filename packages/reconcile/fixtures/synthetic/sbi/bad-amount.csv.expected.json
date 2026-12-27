@@ -1,0 +1,10 @@
+{
+  "options": {
+    "sourceId": "sbi",
+    "format": "csv",
+    "dateConvention": "DMY"
+  },
+  "confidence": 1,
+  "error": "MONEY",
+  "row": 2
+}

@@ -1,0 +1,18 @@
+{
+  "options": {
+    "sourceId": "generic",
+    "format": "xlsx",
+    "dateConvention": "DMY",
+    "mapping": {
+      "date": "Posted",
+      "narration": "Details",
+      "amount": "Amount",
+      "reference": "Reference",
+      "direction": "Side"
+    },
+    "worksheet": "Credits"
+  },
+  "confidence": 1,
+  "error": "MONEY",
+  "row": 2
+}

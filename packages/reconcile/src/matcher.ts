@@ -60,6 +60,8 @@ export function match(input: MatchInput): MatchResult {
   const claims = new Map<string, string>();
   const blockers = new Map<string, string>();
   const reserved = new Set<string>();
+  const byPrefix = indexBy(bank.incoming, (t) => t.rrn?.slice(0, 9) ?? "");
+  const possible = new Map<string, string[]>();
   const choices = input.selections ?? [];
   const byMember = indexBy(
     choices.flatMap((g) => g.registrationIds.map((id) => ({ id, g }))),
@@ -83,11 +85,17 @@ export function match(input: MatchInput): MatchResult {
   for (const reg of regs) {
     checkedPaise(reg.expectedPaise);
     const id = reg.id;
-    const reference = normalizeUtr(
+    const raw =
       input.corrections && Object.hasOwn(input.corrections, id)
         ? input.corrections[id]
-        : reg.claimedUtr,
-    );
+        : reg.claimedUtr;
+    const reference = normalizeUtr(raw);
+    if (reference.kind === "prefix" && raw) {
+      // A partial reference can reserve rows for inspection, never allocate them.
+      const ids = (byPrefix.get(raw.replace(/[\s-]/g, "")) ?? []).map(rowId);
+      possible.set(id, ids);
+      for (const candidate of ids) reserved.add(candidate);
+    }
     const entries = byMember.get(id) ?? [];
     const selected = entries.length === 1 ? entries[0]?.g : undefined;
     const chosen = selected && bank.rows.get(selected.transactionId)?.rrn;
@@ -149,7 +157,7 @@ export function match(input: MatchInput): MatchResult {
       reg,
       reason ? "AMBIGUOUS" : "NO_UTR_PROVIDED",
       reason ?? "EMPTY",
-      [],
+      possible.get(reg.id) ?? [],
     );
   }
 

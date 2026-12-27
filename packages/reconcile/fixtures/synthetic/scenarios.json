@@ -1,0 +1,1232 @@
+{
+  "01 duplicate UTR": {
+    "eventId": "club",
+    "window": {
+      "start": "2026-07-01",
+      "end": "2026-07-31"
+    },
+    "dateConvention": "DMY",
+    "accountConfirmed": true,
+    "coverageConfirmed": true,
+    "registrations": [
+      {
+        "id": "r1",
+        "eventId": "club",
+        "name": "Nila Sample",
+        "claimedUtr": "002571925211",
+        "expectedPaise": 20000
+      },
+      {
+        "id": "r2",
+        "eventId": "club",
+        "name": "Beena Sample",
+        "claimedUtr": "002571925211",
+        "expectedPaise": 20000
+      }
+    ],
+    "transactions": [
+      {
+        "sourceId": "demo",
+        "row": 2,
+        "bookingDate": "2026-07-01",
+        "direction": "CREDIT",
+        "amountPaise": 20000,
+        "kind": "PAYMENT",
+        "state": "POSTED",
+        "rrn": "002571925211",
+        "payerName": "Nila Sample",
+        "vpa": "student414@example",
+        "narration": "UPI/CR/002571925211/Nila Sample/DEMO/student414@example"
+      }
+    ],
+    "fingerprints": {
+      "demo:2": "7f513d6de8b57b6cba26d73a09c91415821501fb5c5ccc3ae2d318007b92a564"
+    }
+  },
+  "02 possible correction": {
+    "eventId": "club",
+    "window": {
+      "start": "2026-07-01",
+      "end": "2026-07-31"
+    },
+    "dateConvention": "DMY",
+    "accountConfirmed": true,
+    "coverageConfirmed": true,
+    "registrations": [
+      {
+        "id": "r1",
+        "eventId": "club",
+        "name": "Nila Sample",
+        "claimedUtr": "002571925211",
+        "expectedPaise": 20000,
+        "duplicatePerson": true
+      }
+    ],
+    "transactions": [
+      {
+        "sourceId": "demo",
+        "row": 2,
+        "bookingDate": "2026-07-01",
+        "direction": "CREDIT",
+        "amountPaise": 20000,
+        "kind": "PAYMENT",
+        "state": "POSTED",
+        "rrn": "002571925211",
+        "payerName": "Nila Sample",
+        "vpa": "student414@example",
+        "narration": "UPI/CR/002571925211/Nila Sample/DEMO/student414@example"
+      }
+    ],
+    "fingerprints": {
+      "demo:2": "7f513d6de8b57b6cba26d73a09c91415821501fb5c5ccc3ae2d318007b92a564"
+    }
+  },
+  "03 separated digits": {
+    "eventId": "club",
+    "window": {
+      "start": "2026-07-01",
+      "end": "2026-07-31"
+    },
+    "dateConvention": "DMY",
+    "accountConfirmed": true,
+    "coverageConfirmed": true,
+    "registrations": [
+      {
+        "id": "r1",
+        "eventId": "club",
+        "name": "Nila Sample",
+        "claimedUtr": "0025 7192 5211",
+        "expectedPaise": 20000
+      }
+    ],
+    "transactions": [
+      {
+        "sourceId": "demo",
+        "row": 2,
+        "bookingDate": "2026-07-01",
+        "direction": "CREDIT",
+        "amountPaise": 20000,
+        "kind": "PAYMENT",
+        "state": "POSTED",
+        "rrn": "002571925211",
+        "payerName": "Nila Sample",
+        "vpa": "student414@example",
+        "narration": "UPI/CR/002571925211/Nila Sample/DEMO/student414@example"
+      }
+    ],
+    "fingerprints": {
+      "demo:2": "7f513d6de8b57b6cba26d73a09c91415821501fb5c5ccc3ae2d318007b92a564"
+    }
+  },
+  "04 prefix": {
+    "eventId": "club",
+    "window": {
+      "start": "2026-07-01",
+      "end": "2026-07-31"
+    },
+    "dateConvention": "DMY",
+    "accountConfirmed": true,
+    "coverageConfirmed": true,
+    "registrations": [
+      {
+        "id": "r1",
+        "eventId": "club",
+        "name": "Nila Sample",
+        "claimedUtr": "002571925",
+        "expectedPaise": 20000
+      }
+    ],
+    "transactions": [
+      {
+        "sourceId": "demo",
+        "row": 2,
+        "bookingDate": "2026-07-01",
+        "direction": "CREDIT",
+        "amountPaise": 20000,
+        "kind": "PAYMENT",
+        "state": "POSTED",
+        "rrn": "002571925211",
+        "payerName": "Nila Sample",
+        "vpa": "student414@example",
+        "narration": "UPI/CR/002571925211/Nila Sample/DEMO/student414@example"
+      }
+    ],
+    "fingerprints": {
+      "demo:2": "7f513d6de8b57b6cba26d73a09c91415821501fb5c5ccc3ae2d318007b92a564"
+    }
+  },
+  "05 missing claim": {
+    "eventId": "club",
+    "window": {
+      "start": "2026-07-01",
+      "end": "2026-07-31"
+    },
+    "dateConvention": "DMY",
+    "accountConfirmed": true,
+    "coverageConfirmed": true,
+    "registrations": [
+      {
+        "id": "r1",
+        "eventId": "club",
+        "name": "Nila Sample",
+        "claimedUtr": "",
+        "expectedPaise": 20000
+      }
+    ],
+    "transactions": [
+      {
+        "sourceId": "demo",
+        "row": 2,
+        "bookingDate": "2026-07-01",
+        "direction": "CREDIT",
+        "amountPaise": 20000,
+        "kind": "PAYMENT",
+        "state": "POSTED",
+        "rrn": "002571925211",
+        "payerName": "Nila Sample",
+        "vpa": "student414@example",
+        "narration": "UPI/CR/002571925211/Nila Sample/DEMO/student414@example"
+      }
+    ],
+    "fingerprints": {
+      "demo:2": "7f513d6de8b57b6cba26d73a09c91415821501fb5c5ccc3ae2d318007b92a564"
+    }
+  },
+  "06 family payment": {
+    "eventId": "club",
+    "window": {
+      "start": "2026-07-01",
+      "end": "2026-07-31"
+    },
+    "dateConvention": "DMY",
+    "accountConfirmed": true,
+    "coverageConfirmed": true,
+    "registrations": [
+      {
+        "id": "r1",
+        "eventId": "club",
+        "name": "Friend Example",
+        "claimedUtr": "002571925211",
+        "expectedPaise": 20000
+      }
+    ],
+    "transactions": [
+      {
+        "sourceId": "demo",
+        "row": 2,
+        "bookingDate": "2026-07-01",
+        "direction": "CREDIT",
+        "amountPaise": 20000,
+        "kind": "PAYMENT",
+        "state": "POSTED",
+        "rrn": "002571925211",
+        "payerName": "Nila Sample",
+        "vpa": "student414@example",
+        "narration": "UPI/CR/002571925211/Nila Sample/DEMO/student414@example"
+      }
+    ],
+    "fingerprints": {
+      "demo:2": "7f513d6de8b57b6cba26d73a09c91415821501fb5c5ccc3ae2d318007b92a564"
+    }
+  },
+  "07 same name": {
+    "eventId": "club",
+    "window": {
+      "start": "2026-07-01",
+      "end": "2026-07-31"
+    },
+    "dateConvention": "DMY",
+    "accountConfirmed": true,
+    "coverageConfirmed": true,
+    "registrations": [
+      {
+        "id": "r1",
+        "eventId": "club",
+        "name": "Nila Sample",
+        "claimedUtr": "002571925211",
+        "expectedPaise": 20000
+      },
+      {
+        "id": "r2",
+        "eventId": "club",
+        "name": "Nila Sample",
+        "claimedUtr": "002571925212",
+        "expectedPaise": 20000
+      }
+    ],
+    "transactions": [
+      {
+        "sourceId": "demo",
+        "row": 2,
+        "bookingDate": "2026-07-01",
+        "direction": "CREDIT",
+        "amountPaise": 20000,
+        "kind": "PAYMENT",
+        "state": "POSTED",
+        "rrn": "002571925211",
+        "payerName": "Nila Sample",
+        "vpa": "student414@example",
+        "narration": "UPI/CR/002571925211/Nila Sample/DEMO/student414@example"
+      },
+      {
+        "sourceId": "demo",
+        "row": 3,
+        "bookingDate": "2026-07-01",
+        "direction": "CREDIT",
+        "amountPaise": 20000,
+        "kind": "PAYMENT",
+        "state": "POSTED",
+        "rrn": "002571925212",
+        "payerName": "Nila Sample",
+        "vpa": "student414@example",
+        "narration": "UPI/CR/002571925212/Nila Sample/DEMO/student414@example"
+      }
+    ],
+    "fingerprints": {
+      "demo:2": "7f513d6de8b57b6cba26d73a09c91415821501fb5c5ccc3ae2d318007b92a564",
+      "demo:3": "996e642c290e05d14e276e2c51c853dd71c8b7cdd1bd95fa705e3579b8b488a6"
+    }
+  },
+  "08 screenshot without receipt": {
+    "eventId": "club",
+    "window": {
+      "start": "2026-07-01",
+      "end": "2026-07-31"
+    },
+    "dateConvention": "DMY",
+    "accountConfirmed": true,
+    "coverageConfirmed": true,
+    "registrations": [
+      {
+        "id": "r1",
+        "eventId": "club",
+        "name": "Nila Sample",
+        "claimedUtr": "002571925211",
+        "expectedPaise": 20000
+      }
+    ],
+    "transactions": [],
+    "fingerprints": {}
+  },
+  "09 disputed receipt": {
+    "eventId": "club",
+    "window": {
+      "start": "2026-07-01",
+      "end": "2026-07-31"
+    },
+    "dateConvention": "DMY",
+    "accountConfirmed": true,
+    "coverageConfirmed": true,
+    "registrations": [
+      {
+        "id": "r1",
+        "eventId": "club",
+        "name": "Nila Sample",
+        "claimedUtr": "002571925211",
+        "expectedPaise": 20000,
+        "receiptConflict": true
+      }
+    ],
+    "transactions": [
+      {
+        "sourceId": "demo",
+        "row": 2,
+        "bookingDate": "2026-07-01",
+        "direction": "CREDIT",
+        "amountPaise": 20000,
+        "kind": "PAYMENT",
+        "state": "POSTED",
+        "rrn": "002571925211",
+        "payerName": "Nila Sample",
+        "vpa": "student414@example",
+        "narration": "UPI/CR/002571925211/Nila Sample/DEMO/student414@example"
+      }
+    ],
+    "fingerprints": {
+      "demo:2": "7f513d6de8b57b6cba26d73a09c91415821501fb5c5ccc3ae2d318007b92a564"
+    }
+  },
+  "10 partial": {
+    "eventId": "club",
+    "window": {
+      "start": "2026-07-01",
+      "end": "2026-07-31"
+    },
+    "dateConvention": "DMY",
+    "accountConfirmed": true,
+    "coverageConfirmed": true,
+    "registrations": [
+      {
+        "id": "r1",
+        "eventId": "club",
+        "name": "Nila Sample",
+        "claimedUtr": "002571925211",
+        "expectedPaise": 20000
+      }
+    ],
+    "transactions": [
+      {
+        "sourceId": "demo",
+        "row": 2,
+        "bookingDate": "2026-07-01",
+        "direction": "CREDIT",
+        "amountPaise": 15000,
+        "kind": "PAYMENT",
+        "state": "POSTED",
+        "rrn": "002571925211",
+        "payerName": "Nila Sample",
+        "vpa": "student414@example",
+        "narration": "UPI/CR/002571925211/Nila Sample/DEMO/student414@example"
+      }
+    ],
+    "fingerprints": {
+      "demo:2": "7f513d6de8b57b6cba26d73a09c91415821501fb5c5ccc3ae2d318007b92a564"
+    }
+  },
+  "11 excess": {
+    "eventId": "club",
+    "window": {
+      "start": "2026-07-01",
+      "end": "2026-07-31"
+    },
+    "dateConvention": "DMY",
+    "accountConfirmed": true,
+    "coverageConfirmed": true,
+    "registrations": [
+      {
+        "id": "r1",
+        "eventId": "club",
+        "name": "Nila Sample",
+        "claimedUtr": "002571925211",
+        "expectedPaise": 20000
+      }
+    ],
+    "transactions": [
+      {
+        "sourceId": "demo",
+        "row": 2,
+        "bookingDate": "2026-07-01",
+        "direction": "CREDIT",
+        "amountPaise": 25000,
+        "kind": "PAYMENT",
+        "state": "POSTED",
+        "rrn": "002571925211",
+        "payerName": "Nila Sample",
+        "vpa": "student414@example",
+        "narration": "UPI/CR/002571925211/Nila Sample/DEMO/student414@example"
+      }
+    ],
+    "fingerprints": {
+      "demo:2": "7f513d6de8b57b6cba26d73a09c91415821501fb5c5ccc3ae2d318007b92a564"
+    }
+  },
+  "12 split": {
+    "eventId": "club",
+    "window": {
+      "start": "2026-07-01",
+      "end": "2026-07-31"
+    },
+    "dateConvention": "DMY",
+    "accountConfirmed": true,
+    "coverageConfirmed": true,
+    "registrations": [
+      {
+        "id": "r1",
+        "eventId": "club",
+        "name": "Nila Sample",
+        "claimedUtr": "002571925211",
+        "expectedPaise": 20000
+      }
+    ],
+    "transactions": [
+      {
+        "sourceId": "demo",
+        "row": 2,
+        "bookingDate": "2026-07-01",
+        "direction": "CREDIT",
+        "amountPaise": 10000,
+        "kind": "PAYMENT",
+        "state": "POSTED",
+        "rrn": "002571925211",
+        "payerName": "Nila Sample",
+        "vpa": "student414@example",
+        "narration": "UPI/CR/002571925211/Nila Sample/DEMO/student414@example"
+      },
+      {
+        "sourceId": "demo",
+        "row": 3,
+        "bookingDate": "2026-07-01",
+        "direction": "CREDIT",
+        "amountPaise": 10000,
+        "kind": "PAYMENT",
+        "state": "POSTED",
+        "rrn": "002571925212",
+        "payerName": "Nila Sample",
+        "vpa": "student414@example",
+        "narration": "UPI/CR/002571925212/Nila Sample/DEMO/student414@example"
+      }
+    ],
+    "fingerprints": {
+      "demo:2": "7f513d6de8b57b6cba26d73a09c91415821501fb5c5ccc3ae2d318007b92a564",
+      "demo:3": "996e642c290e05d14e276e2c51c853dd71c8b7cdd1bd95fa705e3579b8b488a6"
+    }
+  },
+  "13 group": {
+    "eventId": "club",
+    "window": {
+      "start": "2026-07-01",
+      "end": "2026-07-31"
+    },
+    "dateConvention": "DMY",
+    "accountConfirmed": true,
+    "coverageConfirmed": true,
+    "registrations": [
+      {
+        "id": "r1",
+        "eventId": "club",
+        "name": "Nila Sample",
+        "claimedUtr": "002571925211",
+        "expectedPaise": 20000
+      },
+      {
+        "id": "r2",
+        "eventId": "club",
+        "name": "Beena Sample",
+        "claimedUtr": "002571925211",
+        "expectedPaise": 20000
+      },
+      {
+        "id": "r3",
+        "eventId": "club",
+        "name": "Dev Sample",
+        "claimedUtr": "002571925211",
+        "expectedPaise": 20000
+      }
+    ],
+    "transactions": [
+      {
+        "sourceId": "demo",
+        "row": 2,
+        "bookingDate": "2026-07-01",
+        "direction": "CREDIT",
+        "amountPaise": 60000,
+        "kind": "PAYMENT",
+        "state": "POSTED",
+        "rrn": "002571925211",
+        "payerName": "Nila Sample",
+        "vpa": "student414@example",
+        "narration": "UPI/CR/002571925211/Nila Sample/DEMO/student414@example"
+      }
+    ],
+    "fingerprints": {
+      "demo:2": "7f513d6de8b57b6cba26d73a09c91415821501fb5c5ccc3ae2d318007b92a564"
+    }
+  },
+  "14 paid twice": {
+    "eventId": "club",
+    "window": {
+      "start": "2026-07-01",
+      "end": "2026-07-31"
+    },
+    "dateConvention": "DMY",
+    "accountConfirmed": true,
+    "coverageConfirmed": true,
+    "registrations": [
+      {
+        "id": "r1",
+        "eventId": "club",
+        "name": "Nila Sample",
+        "claimedUtr": "002571925211",
+        "expectedPaise": 20000
+      }
+    ],
+    "transactions": [
+      {
+        "sourceId": "demo",
+        "row": 2,
+        "bookingDate": "2026-07-01",
+        "direction": "CREDIT",
+        "amountPaise": 20000,
+        "kind": "PAYMENT",
+        "state": "POSTED",
+        "rrn": "002571925211",
+        "payerName": "Nila Sample",
+        "vpa": "student414@example",
+        "narration": "UPI/CR/002571925211/Nila Sample/DEMO/student414@example"
+      },
+      {
+        "sourceId": "demo",
+        "row": 3,
+        "bookingDate": "2026-07-01",
+        "direction": "CREDIT",
+        "amountPaise": 20000,
+        "kind": "PAYMENT",
+        "state": "POSTED",
+        "rrn": "002571925212",
+        "payerName": "Nila Sample",
+        "vpa": "student414@example",
+        "narration": "UPI/CR/002571925212/Nila Sample/DEMO/student414@example"
+      }
+    ],
+    "fingerprints": {
+      "demo:2": "7f513d6de8b57b6cba26d73a09c91415821501fb5c5ccc3ae2d318007b92a564",
+      "demo:3": "996e642c290e05d14e276e2c51c853dd71c8b7cdd1bd95fa705e3579b8b488a6"
+    }
+  },
+  "15 seconds apart": {
+    "eventId": "club",
+    "window": {
+      "start": "2026-07-01",
+      "end": "2026-07-31"
+    },
+    "dateConvention": "DMY",
+    "accountConfirmed": true,
+    "coverageConfirmed": true,
+    "registrations": [
+      {
+        "id": "r1",
+        "eventId": "club",
+        "name": "Nila Sample",
+        "claimedUtr": "002571925211",
+        "expectedPaise": 20000
+      },
+      {
+        "id": "r2",
+        "eventId": "club",
+        "name": "Nila Sample",
+        "claimedUtr": "002571925212",
+        "expectedPaise": 20000
+      }
+    ],
+    "transactions": [
+      {
+        "sourceId": "demo",
+        "row": 2,
+        "bookingDate": "2026-07-01",
+        "direction": "CREDIT",
+        "amountPaise": 20000,
+        "kind": "PAYMENT",
+        "state": "POSTED",
+        "rrn": "002571925211",
+        "payerName": "Nila Sample",
+        "vpa": "student414@example",
+        "narration": "UPI/CR/002571925211/Nila Sample/DEMO/student414@example",
+        "time": "11:00:00"
+      },
+      {
+        "sourceId": "demo",
+        "row": 3,
+        "bookingDate": "2026-07-01",
+        "direction": "CREDIT",
+        "amountPaise": 20000,
+        "kind": "PAYMENT",
+        "state": "POSTED",
+        "rrn": "002571925212",
+        "payerName": "Nila Sample",
+        "vpa": "student414@example",
+        "narration": "UPI/CR/002571925212/Nila Sample/DEMO/student414@example",
+        "time": "11:00:02"
+      }
+    ],
+    "fingerprints": {
+      "demo:2": "7f513d6de8b57b6cba26d73a09c91415821501fb5c5ccc3ae2d318007b92a564",
+      "demo:3": "996e642c290e05d14e276e2c51c853dd71c8b7cdd1bd95fa705e3579b8b488a6"
+    }
+  },
+  "16 concession": {
+    "eventId": "club",
+    "window": {
+      "start": "2026-07-01",
+      "end": "2026-07-31"
+    },
+    "dateConvention": "DMY",
+    "accountConfirmed": true,
+    "coverageConfirmed": true,
+    "registrations": [
+      {
+        "id": "r1",
+        "eventId": "club",
+        "name": "Nila Sample",
+        "claimedUtr": "002571925211",
+        "expectedPaise": 12000
+      }
+    ],
+    "transactions": [
+      {
+        "sourceId": "demo",
+        "row": 2,
+        "bookingDate": "2026-07-01",
+        "direction": "CREDIT",
+        "amountPaise": 12000,
+        "kind": "PAYMENT",
+        "state": "POSTED",
+        "rrn": "002571925211",
+        "payerName": "Nila Sample",
+        "vpa": "student414@example",
+        "narration": "UPI/CR/002571925211/Nila Sample/DEMO/student414@example"
+      }
+    ],
+    "fingerprints": {
+      "demo:2": "7f513d6de8b57b6cba26d73a09c91415821501fb5c5ccc3ae2d318007b92a564"
+    }
+  },
+  "17 missing payment": {
+    "eventId": "club",
+    "window": {
+      "start": "2026-07-01",
+      "end": "2026-07-31"
+    },
+    "dateConvention": "DMY",
+    "accountConfirmed": true,
+    "coverageConfirmed": true,
+    "registrations": [
+      {
+        "id": "r1",
+        "eventId": "club",
+        "name": "Nila Sample",
+        "claimedUtr": "002571925211",
+        "expectedPaise": 20000
+      }
+    ],
+    "transactions": [],
+    "fingerprints": {}
+  },
+  "18 unregistered": {
+    "eventId": "club",
+    "window": {
+      "start": "2026-07-01",
+      "end": "2026-07-31"
+    },
+    "dateConvention": "DMY",
+    "accountConfirmed": true,
+    "coverageConfirmed": true,
+    "registrations": [],
+    "transactions": [
+      {
+        "sourceId": "demo",
+        "row": 2,
+        "bookingDate": "2026-07-01",
+        "direction": "CREDIT",
+        "amountPaise": 20000,
+        "kind": "PAYMENT",
+        "state": "POSTED",
+        "rrn": "002571925211",
+        "payerName": "Nila Sample",
+        "vpa": "student414@example",
+        "narration": "UPI/CR/002571925211/Nila Sample/DEMO/student414@example"
+      }
+    ],
+    "fingerprints": {
+      "demo:2": "7f513d6de8b57b6cba26d73a09c91415821501fb5c5ccc3ae2d318007b92a564"
+    }
+  },
+  "19 partial refund": {
+    "eventId": "club",
+    "window": {
+      "start": "2026-07-01",
+      "end": "2026-07-31"
+    },
+    "dateConvention": "DMY",
+    "accountConfirmed": true,
+    "coverageConfirmed": true,
+    "registrations": [
+      {
+        "id": "r1",
+        "eventId": "club",
+        "name": "Nila Sample",
+        "claimedUtr": "002571925211",
+        "expectedPaise": 20000
+      }
+    ],
+    "transactions": [
+      {
+        "sourceId": "demo",
+        "row": 2,
+        "bookingDate": "2026-07-01",
+        "direction": "CREDIT",
+        "amountPaise": 20000,
+        "kind": "PAYMENT",
+        "state": "POSTED",
+        "rrn": "002571925211",
+        "payerName": "Nila Sample",
+        "vpa": "student414@example",
+        "narration": "UPI/CR/002571925211/Nila Sample/DEMO/student414@example"
+      },
+      {
+        "sourceId": "demo",
+        "row": 3,
+        "bookingDate": "2026-07-01",
+        "direction": "DEBIT",
+        "amountPaise": 5000,
+        "kind": "REFUND",
+        "state": "POSTED",
+        "rrn": "002571925212",
+        "payerName": "Nila Sample",
+        "vpa": "student414@example",
+        "narration": "UPI REFUND",
+        "originalRrn": "002571925211"
+      }
+    ],
+    "fingerprints": {
+      "demo:2": "7f513d6de8b57b6cba26d73a09c91415821501fb5c5ccc3ae2d318007b92a564",
+      "demo:3": "996e642c290e05d14e276e2c51c853dd71c8b7cdd1bd95fa705e3579b8b488a6"
+    }
+  },
+  "20 unrelated debit": {
+    "eventId": "club",
+    "window": {
+      "start": "2026-07-01",
+      "end": "2026-07-31"
+    },
+    "dateConvention": "DMY",
+    "accountConfirmed": true,
+    "coverageConfirmed": true,
+    "registrations": [
+      {
+        "id": "r1",
+        "eventId": "club",
+        "name": "Nila Sample",
+        "claimedUtr": "002571925211",
+        "expectedPaise": 20000
+      }
+    ],
+    "transactions": [
+      {
+        "sourceId": "demo",
+        "row": 2,
+        "bookingDate": "2026-07-01",
+        "direction": "CREDIT",
+        "amountPaise": 20000,
+        "kind": "PAYMENT",
+        "state": "POSTED",
+        "rrn": "002571925211",
+        "payerName": "Nila Sample",
+        "vpa": "student414@example",
+        "narration": "UPI/CR/002571925211/Nila Sample/DEMO/student414@example"
+      },
+      {
+        "sourceId": "demo",
+        "row": 3,
+        "bookingDate": "2026-07-01",
+        "direction": "DEBIT",
+        "amountPaise": 20000,
+        "kind": "PAYMENT",
+        "state": "POSTED",
+        "rrn": "002571925212",
+        "payerName": "Nila Sample",
+        "vpa": "student414@example",
+        "narration": "UPI/CR/002571925212/Nila Sample/DEMO/student414@example"
+      }
+    ],
+    "fingerprints": {
+      "demo:2": "7f513d6de8b57b6cba26d73a09c91415821501fb5c5ccc3ae2d318007b92a564",
+      "demo:3": "996e642c290e05d14e276e2c51c853dd71c8b7cdd1bd95fa705e3579b8b488a6"
+    }
+  },
+  "21 previous day": {
+    "eventId": "club",
+    "window": {
+      "start": "2026-07-01",
+      "end": "2026-07-31"
+    },
+    "dateConvention": "DMY",
+    "accountConfirmed": true,
+    "coverageConfirmed": false,
+    "registrations": [
+      {
+        "id": "r1",
+        "eventId": "club",
+        "name": "Nila Sample",
+        "claimedUtr": "002571925211",
+        "expectedPaise": 20000
+      }
+    ],
+    "transactions": [
+      {
+        "sourceId": "demo",
+        "row": 2,
+        "bookingDate": "2026-06-30",
+        "direction": "CREDIT",
+        "amountPaise": 20000,
+        "kind": "PAYMENT",
+        "state": "POSTED",
+        "rrn": "002571925211",
+        "payerName": "Nila Sample",
+        "vpa": "student414@example",
+        "narration": "UPI/CR/002571925211/Nila Sample/DEMO/student414@example"
+      }
+    ],
+    "fingerprints": {
+      "demo:2": "7f513d6de8b57b6cba26d73a09c91415821501fb5c5ccc3ae2d318007b92a564"
+    }
+  },
+  "22 value date boundary": {
+    "eventId": "club",
+    "window": {
+      "start": "2026-07-01",
+      "end": "2026-07-31"
+    },
+    "dateConvention": "DMY",
+    "accountConfirmed": true,
+    "coverageConfirmed": true,
+    "registrations": [
+      {
+        "id": "r1",
+        "eventId": "club",
+        "name": "Nila Sample",
+        "claimedUtr": "002571925211",
+        "expectedPaise": 20000
+      }
+    ],
+    "transactions": [
+      {
+        "sourceId": "demo",
+        "row": 2,
+        "bookingDate": "2026-07-01",
+        "direction": "CREDIT",
+        "amountPaise": 20000,
+        "kind": "PAYMENT",
+        "state": "POSTED",
+        "rrn": "002571925211",
+        "payerName": "Nila Sample",
+        "vpa": "student414@example",
+        "narration": "UPI/CR/002571925211/Nila Sample/DEMO/student414@example",
+        "valueDate": "2026-06-30",
+        "time": "00:01"
+      }
+    ],
+    "fingerprints": {
+      "demo:2": "7f513d6de8b57b6cba26d73a09c91415821501fb5c5ccc3ae2d318007b92a564"
+    }
+  },
+  "23 pending": {
+    "eventId": "club",
+    "window": {
+      "start": "2026-07-01",
+      "end": "2026-07-31"
+    },
+    "dateConvention": "DMY",
+    "accountConfirmed": true,
+    "coverageConfirmed": true,
+    "registrations": [
+      {
+        "id": "r1",
+        "eventId": "club",
+        "name": "Nila Sample",
+        "claimedUtr": "002571925211",
+        "expectedPaise": 20000
+      }
+    ],
+    "transactions": [
+      {
+        "sourceId": "demo",
+        "row": 2,
+        "bookingDate": "2026-07-01",
+        "direction": "CREDIT",
+        "amountPaise": 20000,
+        "kind": "PAYMENT",
+        "state": "PENDING",
+        "rrn": "002571925211",
+        "payerName": "Nila Sample",
+        "vpa": "student414@example",
+        "narration": "UPI/CR/002571925211/Nila Sample/DEMO/student414@example"
+      }
+    ],
+    "fingerprints": {
+      "demo:2": "7f513d6de8b57b6cba26d73a09c91415821501fb5c5ccc3ae2d318007b92a564"
+    }
+  },
+  "24 wrong account": {
+    "eventId": "club",
+    "window": {
+      "start": "2026-07-01",
+      "end": "2026-07-31"
+    },
+    "dateConvention": "DMY",
+    "accountConfirmed": false,
+    "coverageConfirmed": true,
+    "registrations": [
+      {
+        "id": "r1",
+        "eventId": "club",
+        "name": "Nila Sample",
+        "claimedUtr": "002571925211",
+        "expectedPaise": 20000
+      }
+    ],
+    "transactions": [
+      {
+        "sourceId": "demo",
+        "row": 2,
+        "bookingDate": "2026-07-01",
+        "direction": "CREDIT",
+        "amountPaise": 20000,
+        "kind": "PAYMENT",
+        "state": "POSTED",
+        "rrn": "002571925211",
+        "payerName": "Nila Sample",
+        "vpa": "student414@example",
+        "narration": "UPI/CR/002571925211/Nila Sample/DEMO/student414@example"
+      }
+    ],
+    "fingerprints": {
+      "demo:2": "7f513d6de8b57b6cba26d73a09c91415821501fb5c5ccc3ae2d318007b92a564"
+    }
+  },
+  "25 remapped bank": {
+    "eventId": "club",
+    "window": {
+      "start": "2026-07-01",
+      "end": "2026-07-31"
+    },
+    "dateConvention": "DMY",
+    "accountConfirmed": true,
+    "coverageConfirmed": true,
+    "registrations": [
+      {
+        "id": "r1",
+        "eventId": "club",
+        "name": "Nila Sample",
+        "claimedUtr": "002571925211",
+        "expectedPaise": 20000
+      }
+    ],
+    "transactions": [
+      {
+        "sourceId": "generic",
+        "row": 2,
+        "bookingDate": "2026-07-01",
+        "direction": "CREDIT",
+        "amountPaise": 20000,
+        "kind": "PAYMENT",
+        "state": "POSTED",
+        "rrn": "002571925211",
+        "payerName": "Nila Sample",
+        "vpa": "student414@example",
+        "narration": "UPI/CR/002571925211/Nila Sample/DEMO/student414@example"
+      }
+    ],
+    "fingerprints": {
+      "generic:2": "7f513d6de8b57b6cba26d73a09c91415821501fb5c5ccc3ae2d318007b92a564"
+    }
+  },
+  "26 truncated": {
+    "eventId": "club",
+    "window": {
+      "start": "2026-07-01",
+      "end": "2026-07-31"
+    },
+    "dateConvention": "DMY",
+    "accountConfirmed": true,
+    "coverageConfirmed": true,
+    "registrations": [
+      {
+        "id": "r1",
+        "eventId": "club",
+        "name": "Nila Sample",
+        "claimedUtr": "002571925211",
+        "expectedPaise": 20000
+      }
+    ],
+    "transactions": [
+      {
+        "sourceId": "demo",
+        "row": 2,
+        "bookingDate": "2026-07-01",
+        "direction": "CREDIT",
+        "amountPaise": 20000,
+        "kind": "PAYMENT",
+        "state": "POSTED",
+        "payerName": "Nila Sample",
+        "vpa": "student414@example",
+        "narration": "UPI/CR/002571925"
+      }
+    ],
+    "fingerprints": {
+      "demo:2": "4bb06f8e4e3a7715d201d573d0aa423762e55dabd61a2c02278fa56cc6d294e0"
+    }
+  },
+  "27 overlap": {
+    "eventId": "club",
+    "window": {
+      "start": "2026-07-01",
+      "end": "2026-07-31"
+    },
+    "dateConvention": "DMY",
+    "accountConfirmed": true,
+    "coverageConfirmed": true,
+    "registrations": [
+      {
+        "id": "r1",
+        "eventId": "club",
+        "name": "Nila Sample",
+        "claimedUtr": "002571925211",
+        "expectedPaise": 20000
+      }
+    ],
+    "transactions": [
+      {
+        "sourceId": "demo",
+        "row": 2,
+        "bookingDate": "2026-07-01",
+        "direction": "CREDIT",
+        "amountPaise": 20000,
+        "kind": "PAYMENT",
+        "state": "POSTED",
+        "rrn": "002571925211",
+        "payerName": "Nila Sample",
+        "vpa": "student414@example",
+        "narration": "UPI/CR/002571925211/Nila Sample/DEMO/student414@example"
+      },
+      {
+        "sourceId": "demo",
+        "row": 2,
+        "bookingDate": "2026-07-01",
+        "direction": "CREDIT",
+        "amountPaise": 20000,
+        "kind": "PAYMENT",
+        "state": "POSTED",
+        "rrn": "002571925211",
+        "payerName": "Nila Sample",
+        "vpa": "student414@example",
+        "narration": "UPI/CR/002571925211/Nila Sample/DEMO/student414@example"
+      }
+    ],
+    "fingerprints": {
+      "demo:2": "7f513d6de8b57b6cba26d73a09c91415821501fb5c5ccc3ae2d318007b92a564"
+    }
+  },
+  "28 competing rows": {
+    "eventId": "club",
+    "window": {
+      "start": "2026-07-01",
+      "end": "2026-07-31"
+    },
+    "dateConvention": "DMY",
+    "accountConfirmed": true,
+    "coverageConfirmed": true,
+    "registrations": [
+      {
+        "id": "r1",
+        "eventId": "club",
+        "name": "Nila Sample",
+        "claimedUtr": "002571925211",
+        "expectedPaise": 20000
+      }
+    ],
+    "transactions": [
+      {
+        "sourceId": "demo",
+        "row": 2,
+        "bookingDate": "2026-07-01",
+        "direction": "CREDIT",
+        "amountPaise": 20000,
+        "kind": "PAYMENT",
+        "state": "POSTED",
+        "rrn": "002571925211",
+        "payerName": "Nila Sample",
+        "vpa": "student414@example",
+        "narration": "UPI/CR/002571925211/Nila Sample/DEMO/student414@example"
+      },
+      {
+        "sourceId": "demo",
+        "row": 3,
+        "bookingDate": "2026-07-01",
+        "direction": "CREDIT",
+        "amountPaise": 20000,
+        "kind": "PAYMENT",
+        "state": "POSTED",
+        "rrn": "002571925211",
+        "payerName": "Nila Sample",
+        "vpa": "student414@example",
+        "narration": "UPI/CR/002571925211/Nila Sample/DEMO/student414@example"
+      }
+    ],
+    "fingerprints": {
+      "demo:2": "7f513d6de8b57b6cba26d73a09c91415821501fb5c5ccc3ae2d318007b92a564",
+      "demo:3": "7f513d6de8b57b6cba26d73a09c91415821501fb5c5ccc3ae2d318007b92a564"
+    }
+  },
+  "29 incomplete range": {
+    "eventId": "club",
+    "window": {
+      "start": "2026-07-01",
+      "end": "2026-07-31"
+    },
+    "dateConvention": "DMY",
+    "accountConfirmed": true,
+    "coverageConfirmed": false,
+    "registrations": [
+      {
+        "id": "r1",
+        "eventId": "club",
+        "name": "Nila Sample",
+        "claimedUtr": "002571925211",
+        "expectedPaise": 20000
+      }
+    ],
+    "transactions": [],
+    "fingerprints": {}
+  },
+  "30 later reversal": {
+    "eventId": "club",
+    "window": {
+      "start": "2026-07-01",
+      "end": "2026-07-31"
+    },
+    "dateConvention": "DMY",
+    "accountConfirmed": true,
+    "coverageConfirmed": true,
+    "registrations": [
+      {
+        "id": "r1",
+        "eventId": "club",
+        "name": "Nila Sample",
+        "claimedUtr": "002571925211",
+        "expectedPaise": 20000
+      }
+    ],
+    "transactions": [
+      {
+        "sourceId": "demo",
+        "row": 2,
+        "bookingDate": "2026-07-01",
+        "direction": "CREDIT",
+        "amountPaise": 20000,
+        "kind": "PAYMENT",
+        "state": "POSTED",
+        "rrn": "002571925211",
+        "payerName": "Nila Sample",
+        "vpa": "student414@example",
+        "narration": "UPI/CR/002571925211/Nila Sample/DEMO/student414@example"
+      },
+      {
+        "sourceId": "demo",
+        "row": 3,
+        "bookingDate": "2026-07-01",
+        "direction": "DEBIT",
+        "amountPaise": 20000,
+        "kind": "REVERSAL",
+        "state": "POSTED",
+        "rrn": "002571925212",
+        "payerName": "Nila Sample",
+        "vpa": "student414@example",
+        "narration": "UPI REFUND",
+        "originalRrn": "002571925211"
+      }
+    ],
+    "fingerprints": {
+      "demo:2": "7f513d6de8b57b6cba26d73a09c91415821501fb5c5ccc3ae2d318007b92a564",
+      "demo:3": "996e642c290e05d14e276e2c51c853dd71c8b7cdd1bd95fa705e3579b8b488a6"
+    },
+    "prior": [
+      {
+        "registrationId": "r1",
+        "eventId": "club",
+        "status": "MATCHED",
+        "matchedRrnHash": "7f513d6de8b57b6cba26d73a09c91415821501fb5c5ccc3ae2d318007b92a564",
+        "amountReceivedPaise": 20000
+      }
+    ]
+  }
+}

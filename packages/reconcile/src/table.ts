@@ -82,8 +82,8 @@ function workbook(file: StatementFile): string[][] {
   const name =
     file.worksheet ??
     (book.SheetNames.length === 1 ? book.SheetNames[0] : undefined);
-  const sheet = name && book.Sheets[name];
-  if (!sheet || !sheet["!ref"]) throw new ValidationError("WORKSHEET");
+  const sheet = name ? book.Sheets[name] : undefined;
+  if (!sheet?.["!ref"]) throw new ValidationError("WORKSHEET");
   const { e } = utils.decode_range(sheet["!ref"]);
   if ((e.c + 1) * (e.r + 1) > 1000000) throw new ValidationError("SHEET_SIZE");
   return Array.from({ length: e.r + 1 }, (_, r) =>

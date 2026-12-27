@@ -1,0 +1,24 @@
+{
+  "options": {
+    "sourceId": "hdfc",
+    "format": "csv",
+    "dateConvention": "DMY"
+  },
+  "confidence": 1,
+  "transactions": [
+    {
+      "sourceId": "hdfc",
+      "row": 2,
+      "bookingDate": "2026-07-01",
+      "direction": "CREDIT",
+      "amountPaise": 20000,
+      "kind": "PAYMENT",
+      "state": "POSTED",
+      "rrn": "002571925211",
+      "payerName": "Nila Sample",
+      "vpa": "student414@example",
+      "narration": "UPI-Nila Sample-student414@example-HDFC0000-002571925211-FEE",
+      "valueDate": "2026-07-01"
+    }
+  ]
+}

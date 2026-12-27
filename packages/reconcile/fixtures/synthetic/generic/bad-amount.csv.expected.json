@@ -1,0 +1,17 @@
+{
+  "options": {
+    "sourceId": "generic",
+    "format": "csv",
+    "dateConvention": "DMY",
+    "mapping": {
+      "date": "Posted",
+      "narration": "Details",
+      "amount": "Amount",
+      "reference": "Reference",
+      "direction": "Side"
+    }
+  },
+  "confidence": 1,
+  "error": "MONEY",
+  "row": 2
+}

@@ -1,0 +1,100 @@
+{
+  "01 duplicate UTR": [
+    "DUPLICATE_UTR",
+    "DUPLICATE_UTR"
+  ],
+  "02 possible correction": [
+    "AMBIGUOUS"
+  ],
+  "03 separated digits": [
+    "MATCHED"
+  ],
+  "04 prefix": [
+    "AMBIGUOUS"
+  ],
+  "05 missing claim": [
+    "NO_UTR_PROVIDED",
+    "UNCLAIMED_CREDIT"
+  ],
+  "06 family payment": [
+    "NAME_MISMATCH_WARNING"
+  ],
+  "07 same name": [
+    "MATCHED",
+    "MATCHED"
+  ],
+  "08 screenshot without receipt": [
+    "UTR_NOT_FOUND"
+  ],
+  "09 disputed receipt": [
+    "AMBIGUOUS"
+  ],
+  "10 partial": [
+    "AMOUNT_MISMATCH"
+  ],
+  "11 excess": [
+    "AMOUNT_MISMATCH"
+  ],
+  "12 split": [
+    "AMOUNT_MISMATCH",
+    "UNCLAIMED_CREDIT"
+  ],
+  "13 group": [
+    "GROUP_CANDIDATE",
+    "GROUP_CANDIDATE",
+    "GROUP_CANDIDATE"
+  ],
+  "14 paid twice": [
+    "MATCHED",
+    "UNCLAIMED_CREDIT"
+  ],
+  "15 seconds apart": [
+    "MATCHED",
+    "MATCHED"
+  ],
+  "16 concession": [
+    "MATCHED"
+  ],
+  "17 missing payment": [
+    "UTR_NOT_FOUND"
+  ],
+  "18 unregistered": [
+    "UNCLAIMED_CREDIT"
+  ],
+  "19 partial refund": [
+    "AMOUNT_MISMATCH"
+  ],
+  "20 unrelated debit": [
+    "MATCHED"
+  ],
+  "21 previous day": [
+    "AMBIGUOUS"
+  ],
+  "22 value date boundary": [
+    "AMBIGUOUS"
+  ],
+  "23 pending": [
+    "AMBIGUOUS"
+  ],
+  "24 wrong account": [
+    "AMBIGUOUS"
+  ],
+  "25 remapped bank": [
+    "MATCHED"
+  ],
+  "26 truncated": [
+    "AMBIGUOUS"
+  ],
+  "27 overlap": [
+    "MATCHED"
+  ],
+  "28 competing rows": [
+    "AMBIGUOUS"
+  ],
+  "29 incomplete range": [
+    "AMBIGUOUS"
+  ],
+  "30 later reversal": [
+    "AMBIGUOUS"
+  ]
+}

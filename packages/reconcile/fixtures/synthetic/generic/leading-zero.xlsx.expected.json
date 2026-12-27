@@ -1,0 +1,31 @@
+{
+  "options": {
+    "sourceId": "generic",
+    "format": "xlsx",
+    "dateConvention": "DMY",
+    "mapping": {
+      "date": "Posted",
+      "narration": "Details",
+      "amount": "Amount",
+      "reference": "Reference",
+      "direction": "Side"
+    },
+    "worksheet": "Credits"
+  },
+  "confidence": 1,
+  "transactions": [
+    {
+      "sourceId": "generic",
+      "row": 2,
+      "bookingDate": "2026-07-01",
+      "direction": "CREDIT",
+      "amountPaise": 20000,
+      "kind": "PAYMENT",
+      "state": "POSTED",
+      "rrn": "002571925211",
+      "payerName": "Nila Sample",
+      "vpa": "student414@example",
+      "narration": "UPI/CR/002571925211/Nila Sample/DEMO/student414@example"
+    }
+  ]
+}
