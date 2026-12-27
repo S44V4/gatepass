@@ -1,6 +1,13 @@
 import { expect, test } from "vitest";
 import { normalizeUtr, parseNarration } from "./reference";
 
+test("preserves hyphens in slash-separated VPAs and ignores trailing account numbers", () => {
+  expect(
+    parseNarration("UPI/CR/012345678901/Asha/SBI/asha-demo@bank").vpa,
+  ).toBe("asha-demo@bank");
+  expect(parseNarration("UPI/CR/123456789/Asha/123456789012")).toEqual({});
+});
+
 test.each([
   ["", "blank"],
   ["  ", "blank"],

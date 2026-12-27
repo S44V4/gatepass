@@ -43,6 +43,7 @@ function locate(
   mappings: readonly Columns[],
   headerRow?: number,
 ) {
+  let match: { i: number; keys: string[]; mapping: Columns } | undefined;
   for (const [i, header] of rows.entries()) {
     if (headerRow !== undefined && i + 1 !== headerRow) continue;
     const keys = header.map(normal);
@@ -58,10 +59,11 @@ function locate(
         )
       )
         continue;
-      return { i, keys, mapping };
+      if (match) throw new ValidationError("MAPPING");
+      match = { i, keys, mapping };
     }
   }
-  return undefined;
+  return match;
 }
 function validMap(m: Columns) {
   if (!m.date || !(m.reference || m.narration)) return false;
@@ -107,6 +109,10 @@ function parseRow(get: Lookup, file: StatementFile, row: number): Transaction {
     kind !== "OTHER"
   )
     throw new ValidationError("KIND", row);
+  const transfer = payment(get, row);
+  const marker = /\bUPI[/-](CR|DR)[/-]/i.exec(narration)?.[1]?.toUpperCase();
+  if (marker && (marker === "CR") !== (transfer.direction === "CREDIT"))
+    throw new ValidationError("DIRECTION", row);
   return {
     sourceId: file.sourceId,
     row,
@@ -114,7 +120,7 @@ function parseRow(get: Lookup, file: StatementFile, row: number): Transaction {
     narration,
     kind,
     state,
-    ...payment(get, row),
+    ...transfer,
     ...(value && { valueDate: date(value) }),
     ...(time && { time }),
     ...(rrn && { rrn }),
@@ -122,6 +128,31 @@ function parseRow(get: Lookup, file: StatementFile, row: number): Transaction {
     ...(vpa && { vpa }),
     ...(originalRrn && { originalRrn }),
   };
+}
+
+function parseRows(
+  file: StatementFile,
+  rows: string[][],
+  layouts: Columns[],
+): Transaction[] {
+  const found = locate(rows, layouts, file.headerRow);
+  if (!found) throw new ValidationError("MAPPING");
+  const { keys, i, mapping } = found;
+  const transactions: Transaction[] = [];
+  for (let n = i + 1; n < rows.length; n++) {
+    const cells = rows[n];
+    if (!cells?.some((s) => s.trim())) continue;
+    if (cells.length !== keys.length) throw new ValidationError("WIDTH", n + 1);
+    const get: Lookup = (key) =>
+      mapping[key]
+        ? (cells[keys.indexOf(normal(mapping[key]))]?.trim() ?? "")
+        : "";
+    if (mapping.direction && !get("direction"))
+      throw new ValidationError("DIRECTION", n + 1);
+    transactions.push(parseRow(get, file, n + 1));
+  }
+  if (!transactions.length) throw new ValidationError("EMPTY");
+  return transactions;
 }
 
 function profile(id: string, layouts: Columns[]): StatementParser {
@@ -151,26 +182,7 @@ function profile(id: string, layouts: Columns[]): StatementParser {
       }
     },
     parse(file) {
-      const rows = readTable(file);
-      const found = locate(rows, mappings(file), file.headerRow);
-      if (!found) throw new ValidationError("MAPPING");
-      const { keys, i, mapping } = found;
-      const transactions: Transaction[] = [];
-      for (let n = i + 1; n < rows.length; n++) {
-        const cells = rows[n];
-        if (!cells?.some((s) => s.trim())) continue;
-        if (cells.length !== keys.length)
-          throw new ValidationError("WIDTH", n + 1);
-        const get: Lookup = (key) =>
-          mapping[key]
-            ? (cells[keys.indexOf(normal(mapping[key]))]?.trim() ?? "")
-            : "";
-        if (mapping.direction && !get("direction"))
-          throw new ValidationError("DIRECTION", n + 1);
-        transactions.push(parseRow(get, file, n + 1));
-      }
-      if (!transactions.length) throw new ValidationError("EMPTY");
-      return transactions;
+      return parseRows(file, readTable(file), mappings(file));
     },
   };
 }
@@ -178,16 +190,12 @@ function profile(id: string, layouts: Columns[]): StatementParser {
 export const genericParser = profile("generic", []);
 export const sbiParser = profile("sbi", [sbi]);
 export const hdfcParser = profile("hdfc", [hdfc]);
-export const federalParser = profile("federal", [
+const federalLayouts = [
   { ...federal, amount: "Amount", direction: "CR/DR" },
   { ...federal, debit: "Withdrawal", credit: "Deposit" },
-]);
+];
+export const federalParser = profile("federal", federalLayouts);
 export function parseStatement(file: StatementFile) {
   if (file.mapping) return genericParser.parse(file);
-  const matches = [sbiParser, hdfcParser, federalParser].filter(
-    (parser) => parser.detect(file) === 1,
-  );
-  const [only] = matches;
-  if (!only || matches.length !== 1) throw new ValidationError("MAPPING");
-  return only.parse(file);
+  return parseRows(file, readTable(file), [sbi, hdfc, ...federalLayouts]);
 }

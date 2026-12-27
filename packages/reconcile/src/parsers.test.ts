@@ -2,6 +2,54 @@ import { test, expect } from "vitest";
 import { utils, write } from "xlsx";
 import { genericParser, parseStatement, sbiParser } from "./parsers";
 import { ValidationError } from "./reference";
+
+test("blocks conflicting UPI debit and credit markers", () => {
+  expect(() => parse("2026-01-01,200,UPI/DR/012345678901")).toThrow(
+    "DIRECTION",
+  );
+});
+test("a Federal export cannot match two amount layouts", () => {
+  const text =
+    "Transaction Date,Particulars,Reference,Amount,CR/DR,Withdrawal,Deposit\n";
+  expect(() =>
+    parseStatement({
+      sourceId: "test",
+      format: "csv",
+      bytes: new TextEncoder().encode(text),
+    }),
+  ).toThrow("MAPPING");
+});
+test("a custom mapping with a non-comma delimiter handles pending and reversed rows", () => {
+  const file = csv(
+    "D;Ref;Net;Status;Type;Original;Clock;Payer;VPA\n2026-04-01;012345678901;-200;pending;reversal;123456789012;12:01;Demo;demo@example",
+  );
+  expect(
+    parseStatement({
+      ...file,
+      delimiter: ";",
+      mapping: {
+        date: "D",
+        amount: "Net",
+        reference: "Ref",
+        state: "Status",
+        kind: "Type",
+        originalRrn: "Original",
+        time: "Clock",
+        payer: "Payer",
+        vpa: "VPA",
+      },
+    })[0],
+  ).toMatchObject({
+    state: "PENDING",
+    direction: "DEBIT",
+    kind: "REVERSAL",
+    rrn: "012345678901",
+    originalRrn: "123456789012",
+    time: "12:01",
+    payerName: "Demo",
+    vpa: "demo@example",
+  });
+});
 import type { StatementFile } from "./table";
 
 const csv = (s: string): StatementFile => ({

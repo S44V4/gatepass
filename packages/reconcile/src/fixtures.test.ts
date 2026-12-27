@@ -55,7 +55,7 @@ for (const parser of [genericParser, sbiParser, hdfcParser, federalParser]) {
 
 test("detector ties require an explicit mapping", () => {
   const header = ["sbi", "hdfc"]
-    .map((p) => read(`${p}/leading-zero.csv`).toString().split("\n")[0])
+    .map((p) => read(`${p}/leading-zero.csv`).toString().split(/\r?\n/)[0])
     .join(",");
   const bytes = new TextEncoder().encode(header);
   const file = { sourceId: "tie", bytes, format: "csv" as const };
